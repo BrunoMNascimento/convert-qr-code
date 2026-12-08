@@ -1,0 +1,240 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Convert QR Code: crie QR Codes grátis para links, WhatsApp, Wi-Fi, textos e contatos, sem cadastro.">
+  <meta name="theme-color" content="#ffffff">
+  <title>Convert QR Code — Gerador de QR Code gratuito</title>
+  <style>
+    :root { color-scheme: light; --ink:#172033; --muted:#667085; --line:#e5e7eb; --blue:#2457e6; --bg:#f7f8fb; }
+    * { box-sizing:border-box; }
+    body { margin:0; font-family:system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif; color:var(--ink); background:var(--bg); }
+    header { background:#fff; border-bottom:1px solid var(--line); }
+    .top { max-width:980px; margin:auto; padding:20px 22px; display:flex; align-items:center; justify-content:space-between; gap:12px; }
+    .brand { font-weight:800; font-size:20px; letter-spacing:-.7px; }
+    .brand span { color:var(--blue); }
+    .free { color:#157347; background:#eaf7ef; padding:6px 10px; border-radius:99px; font-size:12px; font-weight:700; }
+    main { max-width:980px; margin:38px auto; padding:0 18px 40px; }
+    .intro { text-align:center; margin-bottom:26px; }
+    h1 { font-size:clamp(28px,5vw,40px); letter-spacing:-1.3px; margin:0 0 9px; }
+    .intro p { color:var(--muted); margin:0; line-height:1.5; }
+    .panel { background:#fff; border:1px solid var(--line); border-radius:18px; padding:24px; box-shadow:0 8px 28px rgba(16,24,40,.04); }
+    .layout { display:grid; grid-template-columns:minmax(0,1.2fr) minmax(260px,.8fr); gap:28px; }
+    label { display:block; font-size:14px; font-weight:700; margin:17px 0 8px; }
+    select,input,textarea { width:100%; border:1px solid #d0d5dd; border-radius:10px; padding:12px 13px; font:inherit; color:var(--ink); background:#fff; }
+    textarea { min-height:116px; resize:vertical; }
+    input:focus,textarea:focus,select:focus { outline:3px solid rgba(36,87,230,.13); border-color:var(--blue); }
+    .hint { font-size:12px; color:var(--muted); margin-top:7px; line-height:1.45; }
+    .field { display:none; }
+    .field.active { display:block; }
+    .actions { display:flex; gap:10px; flex-wrap:wrap; margin-top:20px; }
+    button { border:0; border-radius:10px; padding:12px 17px; font:inherit; font-weight:750; cursor:pointer; }
+    .primary { color:#fff; background:var(--blue); flex:1; }
+    .secondary { color:var(--ink); background:#eef1f6; }
+    button:disabled { opacity:.5; cursor:not-allowed; }
+    .preview { display:flex; flex-direction:column; align-items:center; justify-content:center; text-align:center; min-height:360px; background:#fafbff; border:1px dashed #cbd5e1; border-radius:14px; padding:20px; }
+    #qrcode { min-height:230px; display:flex; align-items:center; justify-content:center; background:#fff; padding:12px; border-radius:12px; }
+    #qrcode canvas,#qrcode img { max-width:100%; height:auto; }
+    .placeholder { color:#98a2b3; font-size:14px; max-width:220px; line-height:1.5; }
+    .preview h2 { font-size:18px; margin:0 0 14px; }
+    .preview p { color:var(--muted); font-size:12px; line-height:1.45; margin:14px 0 0; }
+    .status { min-height:20px; margin-top:12px; color:#b42318; font-size:13px; }
+    .note { margin:20px 4px 0; color:var(--muted); font-size:12px; line-height:1.55; }
+    footer { text-align:center; color:var(--muted); font-size:12px; padding:0 18px 28px; }
+    @media(max-width:720px) { main { margin:24px auto; } .layout { grid-template-columns:1fr; } .preview { min-height:310px; } .panel { padding:18px; } }
+  </style>
+</head>
+<body>
+<header>
+  <div class="top">
+    <div class="brand">Convert <span>QR Code</span></div>
+    <div class="free">100% gratuito</div>
+  </div>
+</header>
+<main>
+  <section class="intro">
+    <h1>Convert QR Code</h1>
+    <p>Seu QR Code em segundos. Grátis, simples e sem cadastro.</p>
+  </section>
+  <!-- Espaço reservado para publicidade. Ative somente após aprovação em uma rede de anúncios. -->
+  <div class="ad-slot" aria-label="Espaço reservado para publicidade" hidden></div>
+  <section class="panel layout">
+    <div>
+      <label for="type">O que você quer compartilhar?</label>
+      <select id="type">
+        <option value="url">Link de site</option>
+        <option value="whatsapp">WhatsApp</option>
+        <option value="wifi">Rede Wi-Fi</option>
+        <option value="text">Texto ou mensagem</option>
+        <option value="contact">Contato (vCard)</option>
+        <option value="pix">Informação Pix (texto ou chave)</option>
+      </select>
+
+      <div class="field active" data-field="url">
+        <label for="url">Endereço do site</label>
+        <input id="url" type="url" placeholder="https://exemplo.com.br">
+        <div class="hint">Inclua https:// ou http:// no começo do endereço.</div>
+      </div>
+      <div class="field" data-field="whatsapp">
+        <label for="phone">Número do WhatsApp</label>
+        <input id="phone" inputmode="tel" placeholder="5511999999999">
+        <div class="hint">Digite DDI + DDD + número, somente números. Ex.: 5511999999999.</div>
+        <label for="message">Mensagem inicial (opcional)</label>
+        <input id="message" placeholder="Olá! Gostaria de mais informações.">
+      </div>
+      <div class="field" data-field="wifi">
+        <label for="ssid">Nome da rede (SSID)</label>
+        <input id="ssid" placeholder="Nome do Wi-Fi">
+        <label for="password">Senha</label>
+        <input id="password" type="text" placeholder="Senha da rede">
+        <label for="security">Segurança</label>
+        <select id="security"><option value="WPA">WPA/WPA2</option><option value="WEP">WEP</option><option value="nopass">Sem senha</option></select>
+        <div class="hint">A senha será incluída no QR Code. Compartilhe com cuidado.</div>
+      </div>
+      <div class="field" data-field="text">
+        <label for="text">Seu texto</label>
+        <textarea id="text" placeholder="Digite aqui a mensagem que deseja compartilhar"></textarea>
+      </div>
+      <div class="field" data-field="contact">
+        <label for="name">Nome completo</label>
+        <input id="name" placeholder="Nome da pessoa">
+        <label for="contactphone">Telefone (opcional)</label>
+        <input id="contactphone" placeholder="+55 11 99999-9999">
+        <label for="email">E-mail (opcional)</label>
+        <input id="email" type="email" placeholder="nome@email.com">
+        <label for="company">Empresa (opcional)</label>
+        <input id="company" placeholder="Nome da empresa">
+      </div>
+      <div class="field" data-field="pix">
+        <label for="pixtext">Chave Pix ou texto para pagamento</label>
+        <textarea id="pixtext" placeholder="Cole a chave Pix ou o código Copia e Cola fornecido pelo seu banco"></textarea>
+        <div class="hint">Este gerador apenas codifica o conteúdo informado. Não valida a chave nem recebe ou processa pagamentos.</div>
+      </div>
+      <div class="actions">
+        <button class="primary" id="generate">Gerar QR Code</button>
+        <button class="secondary" id="clear" type="button">Limpar</button>
+      </div>
+      <div class="status" id="status" role="status" aria-live="polite"></div>
+    </div>
+    <div class="preview">
+      <h2>Seu QR Code</h2>
+      <div id="qrcode" aria-label="Pré-visualização do QR Code"><div class="placeholder">Seu código aparecerá aqui depois que você clicar em “Gerar QR Code”.</div></div>
+      <p>Use a câmera do celular para testar antes de imprimir ou compartilhar.</p>
+      <div class="actions" style="width:100%;max-width:290px">
+        <button class="primary" id="download" disabled>Baixar PNG</button>
+      </div>
+    </div>
+  </section>
+  <p class="note">Privacidade: a geração acontece no seu navegador. O conteúdo digitado não é enviado para nossos servidores. Evite inserir senhas, dados bancários ou informações sensíveis em dispositivos compartilhados.</p>
+</main>
+<footer>Convert QR Code · Ferramenta gratuita · Sem cadastro</footer>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<script>
+(() => {
+  const $ = id => document.getElementById(id);
+  const type = $('type'), qr = $('qrcode'), status = $('status'), download = $('download');
+  let currentCanvas = null;
+
+  type.addEventListener('change', () => {
+    document.querySelectorAll('.field').forEach(el => el.classList.toggle('active', el.dataset.field === type.value));
+    clearResult();
+  });
+
+  function clearResult() {
+    qr.innerHTML = '<div class="placeholder">Seu código aparecerá aqui depois que você clicar em “Gerar QR Code”.</div>';
+    status.textContent = '';
+    download.disabled = true;
+    currentCanvas = null;
+  }
+
+  function value(id) { return $(id).value.trim(); }
+  function escapeWifi(s) { return s.replace(/([\\;,:"])/g, '\\$1'); }
+
+  function buildPayload() {
+    switch(type.value) {
+      case 'url': {
+        let u = value('url');
+        if (!u) throw new Error('Digite o endereço do site.');
+        if (!/^https?:\/\//i.test(u)) u = 'https://' + u;
+        try { new URL(u); } catch { throw new Error('O endereço informado não parece válido.'); }
+        return u;
+      }
+      case 'whatsapp': {
+        const p = value('phone').replace(/\D/g,'');
+        if (p.length < 12 || p.length > 13) throw new Error('Informe o número com DDI 55, DDD e telefone. Ex.: 5511999999999.');
+        const msg = value('message');
+        return 'https://wa.me/' + p + (msg ? '?text=' + encodeURIComponent(msg) : '');
+      }
+      case 'wifi': {
+        const s = value('ssid');
+        if (!s) throw new Error('Digite o nome da rede Wi-Fi.');
+        const sec = $('security').value;
+        const pass = value('password');
+        if (sec !== 'nopass' && !pass) throw new Error('Digite a senha da rede ou escolha “Sem senha”.');
+        return 'WIFI:T:' + sec + ';S:' + escapeWifi(s) + ';P:' + escapeWifi(pass) + ';;';
+      }
+      case 'text': {
+        const t = value('text');
+        if (!t) throw new Error('Digite um texto ou mensagem.');
+        return t;
+      }
+      case 'contact': {
+        const n = value('name');
+        if (!n) throw new Error('Digite o nome do contato.');
+        const lines = ['BEGIN:VCARD','VERSION:3.0','FN:' + n];
+        if (value('company')) lines.push('ORG:' + value('company'));
+        if (value('contactphone')) lines.push('TEL;TYPE=CELL:' + value('contactphone'));
+        if (value('email')) lines.push('EMAIL:' + value('email'));
+        lines.push('END:VCARD');
+        return lines.join('\n');
+      }
+      case 'pix': {
+        const p = value('pixtext');
+        if (!p) throw new Error('Cole uma chave Pix ou um código Copia e Cola.');
+        return p;
+      }
+    }
+  }
+
+  $('generate').addEventListener('click', () => {
+    status.textContent = '';
+    if (typeof QRCode === 'undefined') {
+      status.textContent = 'Não foi possível carregar o gerador. Verifique sua conexão e atualize a página.';
+      return;
+    }
+    try {
+      const payload = buildPayload();
+      qr.innerHTML = '';
+      new QRCode(qr, { text: payload, width: 240, height: 240, colorDark: '#000000', colorLight: '#ffffff', correctLevel: QRCode.CorrectLevel.M });
+      setTimeout(() => {
+        currentCanvas = qr.querySelector('canvas');
+        if (!currentCanvas) {
+          status.textContent = 'Não foi possível criar a imagem. Tente reduzir o tamanho do conteúdo.';
+          return;
+        }
+        download.disabled = false;
+      }, 80);
+    } catch (e) {
+      clearResult();
+      status.textContent = e.message || 'Confira os dados e tente novamente.';
+    }
+  });
+
+  download.addEventListener('click', () => {
+    if (!currentCanvas) return;
+    const a = document.createElement('a');
+    a.download = 'meu-qr-code.png';
+    a.href = currentCanvas.toDataURL('image/png');
+    a.click();
+  });
+
+  $('clear').addEventListener('click', () => {
+    document.querySelectorAll('input,textarea').forEach(el => el.value = '');
+    $('security').value = 'WPA';
+    clearResult();
+  });
+})();
+</script>
+</body>
+</html>
